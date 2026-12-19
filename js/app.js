@@ -65,7 +65,8 @@
   const fmt1 = n => (Math.round(n * 100) / 100).toLocaleString("es-ES", { minimumFractionDigits: 2, maximumFractionDigits: 2 });
   const mmss = s => { s = Math.max(0, Math.round(s)); return Math.floor(s / 60) + ":" + String(s % 60).padStart(2, "0"); };
   const letters = q => (q.o.length === 2 && q.o[0] === "Verdadero" ? ["V", "F"] : ["A", "B", "C", "D"]);
-  const examDate = () => { const f = S.set.fecha; if (!f) return null; const [y, m, d] = f.split("-").map(Number); return new Date(y, m - 1, d); };
+  const EXAMEN = "2027-01-12";
+  const examDate = () => { const f = S.set.fecha || EXAMEN; if (!f) return null; const [y, m, d] = f.split("-").map(Number); return new Date(y, m - 1, d); };
   const daysLeft = () => { const e = examDate(); if (!e) return null; const t = new Date(); t.setHours(0, 0, 0, 0); return Math.max(0, Math.round((e - t) / 86400000)); };
   const fechaTxt = () => { const e = examDate(); return e ? e.toLocaleDateString("es-ES", { weekday: "long", day: "numeric", month: "long" }) : ""; };
   const fmtTxt = s => esc(s).replace(/`([^`]+)`/g, "<code>$1</code>");
@@ -231,8 +232,8 @@
   }
   function askDate() {
     dlg.innerHTML = `<h2>Fecha del examen de prácticas</h2><p class="muted">Se guarda solo en este navegador y sirve para la cuenta atrás.</p>
-      <form id="fd" method="dialog"><label class="fld" for="fecha">Día del examen</label><input id="fecha" type="date" value="${esc(S.set.fecha || "")}" min="2026-12-01" max="2027-07-31">
-      <div class="row"><button class="btn ghost" type="button" data-x>Cancelar</button>${S.set.fecha ? `<button class="btn quiet" type="button" data-del>Quitar fecha</button>` : ""}<button class="btn" type="submit">Guardar</button></div></form>`;
+      <form id="fd" method="dialog"><label class="fld" for="fecha">Día del examen</label><input id="fecha" type="date" value="${esc(S.set.fecha || EXAMEN)}" min="2026-12-01" max="2027-07-31">
+      <div class="row"><button class="btn ghost" type="button" data-x>Cancelar</button>${S.set.fecha ? `<button class="btn quiet" type="button" data-del>Volver al 12 de enero</button>` : ""}<button class="btn" type="submit">Guardar</button></div></form>`;
     dlg.querySelector("[data-x]").onclick = () => dlg.close();
     const del = dlg.querySelector("[data-del]"); if (del) del.onclick = () => { S.set.fecha = ""; save(); dlg.close(); renderHome(); };
     dlg.querySelector("#fd").onsubmit = e => { e.preventDefault(); const v = dlg.querySelector("#fecha").value; if (v) { S.set.fecha = v; save(); } dlg.close(); renderHome(); };

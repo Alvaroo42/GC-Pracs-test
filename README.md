@@ -18,7 +18,7 @@ Web de práctica tipo test para el examen de **prácticas de Gráficos por Compu
 - **Chuleta**: resumen de cada bloque con buscador.
 - **Modo trampa**: solo las difíciles.
 
-El progreso y la fecha del examen se guardan en el `localStorage` del navegador y se pueden exportar e importar desde «Progreso».
+El examen es el 12 de enero de 2027 (la cuenta atrás de la portada se puede cambiar). El progreso y la fecha se guardan en el `localStorage` del navegador y se pueden exportar e importar desde «Progreso».
 
 ## Estructura
 
